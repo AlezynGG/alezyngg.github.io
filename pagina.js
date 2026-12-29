@@ -29,3 +29,20 @@
   addEventListener('load', () => camadas.forEach(c => { if (!c.style.backgroundImage) c.style.backgroundImage = `url(${c.dataset.cena})`; }));
   pinta();
 }
+
+/* Numero de verdade, perguntado ao servidor. Sem resposta, a linha nem aparece. */
+{
+  const p = document.querySelector('#ao-vivo'), en = document.documentElement.lang === 'en';
+  if (p) fetch('https://api.alezyn.com.br/v1/estado').then(r => r.json()).then(d => {
+    if (!(d.partidas > 0)) return;
+    const n = document.createElement('b');
+    n.textContent = d.partidas.toLocaleString(en ? 'en-US' : 'pt-BR');
+    p.append(n, en ? ` matches analyzed on patch ${d.patch}` : ` partidas analisadas no patch ${d.patch}`);
+    p.hidden = false;
+  }).catch(() => {});
+}
+/* Quem ja entrou ve o proprio login no lugar de "Entrar". */
+try {
+  const l = localStorage.getItem('conta'), a = document.querySelector('.entrar');
+  if (l && a) a.textContent = l;
+} catch { /* sem armazenamento */ }
