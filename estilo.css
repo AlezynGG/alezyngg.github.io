@@ -108,6 +108,13 @@ footer p{max-width:75ch}
 #chave{display:block;margin-top:1rem;background:#1a1425;border-radius:8px;padding:.9rem 1rem;font-size:1rem;overflow-wrap:anywhere}
 .lado{display:flex;gap:.6rem;margin-top:.8rem}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cabeca.lista{margin:2.25rem 0 0;flex-wrap:wrap}.cabeca.lista .lado{margin:0;flex-wrap:wrap}
+#lista-chaves{display:grid;gap:.8rem;margin-top:1rem}.uma-chave{background:#1f182c;border-radius:10px;padding:1rem 1.15rem;border-left:5px solid var(--menta)}
+.uma-chave.cancelada{border-color:#ff5c6c}.uma-chave.vencida{border-color:#ffc96b}.uma-chave.nova{outline:2px solid var(--menta)}
+.nome-chave{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.estado-chave{font-weight:700;font-size:1rem;color:var(--menta)}.cancelada .estado-chave{color:#ff9aa4}.vencida .estado-chave{color:#ffc96b}
+.papel main .uma-chave p{margin:.15rem 0 0;font-size:1rem;color:var(--suave)}.papel main .uma-chave p.ruim{color:#ffc96b;font-weight:650}
+.uma-chave code{display:block;margin-top:.7rem;background:#120e1a;border-radius:8px;padding:.7rem .85rem;font-size:.95rem;overflow-wrap:anywhere}
+.uma-chave .lado{flex-wrap:wrap}.uma-chave .botao{padding:.55rem 1rem}.conta input[type=date]{color-scheme:dark}.conta input:disabled{opacity:.45}
 .seguranca details{background:var(--cartao2)}.seguranca details form{padding:0 1.3rem 1.3rem;margin:0}.seguranca details p{padding:0}
 
 @media(max-width:1080px){.topo .larg{gap:1rem}.topo nav{gap:.9rem}.topo nav a{font-size:.95rem}}
