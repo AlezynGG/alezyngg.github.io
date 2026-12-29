@@ -132,3 +132,4 @@ footer p{max-width:75ch}
  .dois{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ficha ol{padding-left:1.3rem;margin-top:.6rem}.ficha ol li{margin-bottom:.7rem;color:#ded5ea}.ficha #versao{margin:0 0 .8rem;font-weight:650}.lado a.botao{text-decoration:none}.lado{flex-wrap:wrap}.ficha #passos h2{margin-top:2rem}.ficha #versao{margin-top:1.2rem}.gavetas>*{min-width:0}

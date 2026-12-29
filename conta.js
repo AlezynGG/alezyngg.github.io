@@ -17,7 +17,7 @@
     vence: 'Valid until ', vencida: 'Expired on ', cancelada: 'This key was disabled.', uso: ' Last used in the app: ', nunca: ' Not used in the app yet.', apagada: 'Account deleted.', adm_senha: 'Enter your password again to manage keys.', data: 'Choose a date from today on.',
     para_quem: 'Write who the key is for.', sem_conta: 'There is no account with this login.', conta_tem_chave: 'This account already has a key. Use Generate again on it.', chave_antiga: 'This key was made on your PC. Cancel it and generate a new one here.',
     gerada: 'Key ready. Copy it and send it only to that person.', gerada_conta: 'Key ready. It is already on the profile of ', nova_adm: 'Your new ADM key is ready and is on your profile. The previous one stopped working.', parou: 'Key canceled.', voltou: 'Key enabled again.',
-    regerar: 'Generate again', cancelar: 'Cancel', liberar: 'Enable again', certeza: 'Tap again to confirm', antiga: 'Older key', sem_dono: 'Not linked to an account', conta_de: 'Account: ', usada: 'Used on ', sem_uso: 'Never used', lugar: ' place in 24 h', lugares: ' places in 24 h', st_ok: 'Active', st_cancelada: 'Canceled', st_vencida: 'Expired', gerar_adm: 'Generate my ADM key', nenhuma: 'No keys yet.', saiu: 'You are logged out.',
+    regerar: 'Generate again', link: 'Copy download link', baixado: 'Downloaded ', vez: ' time', vezes: ' times', cancelar: 'Cancel', liberar: 'Enable again', certeza: 'Tap again to confirm', antiga: 'Older key', sem_dono: 'Not linked to an account', conta_de: 'Account: ', usada: 'Used on ', sem_uso: 'Never used', lugar: ' place in 24 h', lugares: ' places in 24 h', st_ok: 'Active', st_cancelada: 'Canceled', st_vencida: 'Expired', gerar_adm: 'Generate my ADM key', nenhuma: 'No keys yet.', saiu: 'You are logged out.',
   } : {
     fora: 'O servidor não respondeu. Tente de novo daqui a pouco.', muitas_tentativas: 'Tentativas demais. Espere 15 minutos e tente de novo.',
     em_uso: 'Esse login ou e-mail já está em uso. Tente outro.', nome: 'Escreva seu primeiro nome.', email: 'Confira o e-mail.',
@@ -32,7 +32,7 @@
     vence: 'Vale até ', vencida: 'Venceu em ', cancelada: 'Esta chave foi desativada.', uso: ' Último uso no app: ', nunca: ' Ainda não foi usada no app.', apagada: 'Conta apagada.', adm_senha: 'Repita sua senha para cuidar das chaves.', data: 'Escolha uma data de hoje em diante.',
     para_quem: 'Escreva para quem é a chave.', sem_conta: 'Não existe conta com esse login.', conta_tem_chave: 'Essa conta já tem uma chave. Use Gerar de novo nela.', chave_antiga: 'Essa chave foi feita no seu PC. Cancele e gere uma nova aqui.',
     gerada: 'Chave pronta. Copie e mande só para essa pessoa.', gerada_conta: 'Chave pronta. Ela já está no perfil de ', nova_adm: 'Sua nova chave de ADM está pronta e já está no seu perfil. A anterior parou de valer.', parou: 'Chave cancelada.', voltou: 'Chave liberada de novo.',
-    regerar: 'Gerar de novo', cancelar: 'Cancelar', liberar: 'Liberar de novo', certeza: 'Toque de novo para confirmar', antiga: 'Chave antiga', sem_dono: 'Sem conta ligada', conta_de: 'Conta: ', usada: 'Usada em ', sem_uso: 'Nunca usada', lugar: ' lugar em 24 h', lugares: ' lugares em 24 h', st_ok: 'Ativa', st_cancelada: 'Cancelada', st_vencida: 'Vencida', gerar_adm: 'Gerar minha chave de ADM', nenhuma: 'Nenhuma chave ainda.', saiu: 'Você saiu da conta.',
+    regerar: 'Gerar de novo', link: 'Copiar link para baixar', baixado: 'Baixado ', vez: ' vez', vezes: ' vezes', cancelar: 'Cancelar', liberar: 'Liberar de novo', certeza: 'Toque de novo para confirmar', antiga: 'Chave antiga', sem_dono: 'Sem conta ligada', conta_de: 'Conta: ', usada: 'Usada em ', sem_uso: 'Nunca usada', lugar: ' lugar em 24 h', lugares: ' lugares em 24 h', st_ok: 'Ativa', st_cancelada: 'Cancelada', st_vencida: 'Vencida', gerar_adm: 'Gerar minha chave de ADM', nenhuma: 'Nenhuma chave ainda.', saiu: 'Você saiu da conta.',
   };
   const $ = s => document.querySelector(s);
   let eu = null, convite = '';
@@ -71,8 +71,10 @@
     $('#f-email').email.value = d.email;
     $('#adm').hidden = !d.admin;
     $('#com-chave').hidden = !d.chave; $('#f-chave').hidden = !!d.chave;
+    $('#baixar').hidden = !(d.chave && d.chave.link && d.chave.situacao === 'ok');
     if (d.chave) {
       const c = d.chave;
+      if (c.link) $('#baixar').href = pagina(c.link);
       esconder(true);
       const base = c.situacao === 'cancelada' ? T.cancelada : !c.vence ? T.semfim : (c.situacao === 'vencida' ? T.vencida : T.vence) + dia(c.vence + 'T12:00:00') + '.';
       $('#chave-info').textContent = base + (c.uso ? T.uso + dia(c.uso * 1000) + '.' : T.nunca);
@@ -80,6 +82,7 @@
     }
     mostrar('perfil');
   }
+  const pagina = link => new URL(en ? 'download.html' : 'baixar.html', location.href).href + '#' + link;
   function esconder(sim) {
     $('#chave').textContent = sim ? 'ALEZYN-' + '•'.repeat(24) : eu.chave.chave;
     $('#ver-chave').textContent = sim ? T.ver : T.esconder;
@@ -141,11 +144,12 @@
       const partes = [k.codigo, k.vence ? (k.situacao === 'vencida' ? T.vencida : T.vence) + dia(k.vence + 'T12:00:00') : k.chave ? T.semfim.replace('.', '') : ''];
       const uso = k.uso ? T.usada + new Date(k.uso * 1000).toLocaleString(en ? 'en-US' : 'pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + (k.locais ? ', ' + k.locais + (k.locais === 1 ? T.lugar : T.lugares) : '') : T.sem_uso;
       const code = peca('code'); code.hidden = true;
-      c.append(topo, peca('p', '', partes.filter(Boolean).join(', ')), peca('p', '', k.login ? T.conta_de + k.login : T.sem_dono), peca('p', k.locais > 2 ? 'ruim' : '', uso), code);
+      c.append(topo, peca('p', '', partes.filter(Boolean).join(', ')), peca('p', '', k.login ? T.conta_de + k.login : T.sem_dono), peca('p', k.locais > 2 ? 'ruim' : '', uso), k.baixou ? peca('p', '', T.baixado + k.baixou + (k.baixou === 1 ? T.vez : T.vezes)) : '', code);
       const lado = peca('div', 'lado');
       if (k.chave) {
         const v = botao2(T.ver, () => { code.hidden = !code.hidden; code.textContent = code.hidden ? '' : k.chave; v.textContent = code.hidden ? T.ver : T.esconder; });
         lado.append(v, botao2(T.copiar, b => copiar(b, k.chave, code)));
+        if (k.situacao === 'ok') lado.append(botao2(T.link, b => copiar(b, pagina(k.link), code)));
         lado.append(botao2(T.regerar, () => agir('adm-regerar', { codigo: k.codigo }, d2 => k.adm ? T.nova_adm : k.login ? T.gerada_conta + k.login + '.' : T.gerada), k.situacao === 'ok'));
       }
       if (k.situacao === 'cancelada') lado.append(botao2(T.liberar, () => agir('adm-mudar', { codigo: k.codigo, parar: false }, 'voltou')));

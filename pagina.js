@@ -34,6 +34,7 @@
 {
   const p = document.querySelector('#ao-vivo'), en = document.documentElement.lang === 'en';
   if (p) fetch('https://api.alezyn.com.br/v1/estado').then(r => r.json()).then(d => {
+    document.querySelector('#baixar-ja').hidden = d.download !== true;
     if (!(d.partidas > 0)) return;
     const n = document.createElement('b');
     n.textContent = d.partidas.toLocaleString(en ? 'en-US' : 'pt-BR');
