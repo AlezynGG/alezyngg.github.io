@@ -6,6 +6,7 @@
   const T = en ? {
     lanes: { '': 'All', TOP: 'Top', JUNGLE: 'Jungle', MIDDLE: 'Mid', BOTTOM: 'Bot', UTILITY: 'Support', ARAM: 'ARAM' },
     titulos: { 'Mais usada': 'Most used', 'Segunda mais usada': 'Second most used', 'Maior chance de vitória': 'Best win chance', 'Mais usada e maior chance de vitória': 'Most used and best win chance', 'Segunda opção': 'Second option', 'A mais usada desse campeão': 'Most used by this champion', 'De campeões parecidos nessa lane': 'From similar champions in this lane' },
+    elo: 'From players ranked Emerald or higher on the Brazilian server.', eloa: 'ARAM matches on the Brazilian server.', num: { vence: 'Win rate', lugar: 'Place in role', escolha: 'Pick rate', ban: 'Ban rate', jogos: 'Games analyzed' }, de: ([a, b]) => '#' + a + ' of ' + b,
     vence: 'win rate', chance: 'win chance', jogos: ' games', jogo: ' game', escolha: ' pick rate', usada: 'Used in ', dos: ' of matches, ', part: ' matches on patch ', feitas: 'Updated ',
     nada: 'No champion matches this search.', entre: 'Log in to see the rune pages.', entrar: 'Log in', fechada: 'This page is not open yet.', inicio: 'Back to the home page',
     preparando: 'The numbers are being prepared. Trying again in a few seconds.', fora: 'The server did not answer. Try again in a moment.', denovo: 'Try again', sem_dados: 'I have no matches for this champion here yet.',
@@ -15,6 +16,7 @@
     frag: { 5001: 'Scaling health', 5005: 'Attack speed', 5007: 'Ability haste', 5008: 'Adaptive force', 5010: 'Move speed', 5011: 'Health', 5013: 'Tenacity' },
   } : {
     lanes: { '': 'Todas', TOP: 'Topo', JUNGLE: 'Selva', MIDDLE: 'Meio', BOTTOM: 'Atirador', UTILITY: 'Suporte', ARAM: 'ARAM' }, titulos: {},
+    elo: 'De jogadores Esmeralda ou acima, no servidor brasileiro.', eloa: 'Partidas de ARAM no servidor brasileiro.', num: { vence: 'Vitória', lugar: 'Posição na rota', escolha: 'Escolha', ban: 'Banimento', jogos: 'Jogos analisados' }, de: ([a, b]) => a + 'º de ' + b,
     vence: 'de vitória', chance: 'chance de vitória', jogos: ' jogos', jogo: ' jogo', escolha: ' de escolha', usada: 'Usada em ', dos: ' das partidas, ', part: ' partidas no patch ', feitas: 'Atualizado em ',
     nada: 'Nenhum campeão com essa busca.', entre: 'Entre na sua conta para ver as páginas de runas.', entrar: 'Entrar', fechada: 'Esta página ainda não abriu.', inicio: 'Voltar ao início',
     preparando: 'Os números estão sendo preparados. Tento de novo em alguns segundos.', fora: 'O servidor não respondeu. Tente de novo daqui a pouco.', denovo: 'Tentar de novo', sem_dados: 'Ainda não tenho partidas desse campeão aqui.',
@@ -88,7 +90,7 @@
     $('#modos').hidden = false;
     for (const a of document.querySelectorAll('#modos a')) a.toggleAttribute('aria-current', a.dataset.modo === modo);
   }
-  const resumo = d => num(d.partidas || 0) + T.part + d.patch + '. ' + T.feitas + new Date(d.quando * 1000).toLocaleDateString(en ? 'en-US' : 'pt-BR') + '.';
+  const resumo = d => num(d.partidas || 0) + T.part + d.patch + '. ' + (modo === 'aram' ? T.eloa : T.elo) + ' ' + T.feitas + new Date(d.quando * 1000).toLocaleDateString(en ? 'en-US' : 'pt-BR') + '.';
 
   function lista(d) {
     document.title = base; modos();
@@ -171,7 +173,10 @@
     document.title = T.rune(nome) + (deles ? T.contra + deles : '') + ', ' + T.lanes[d.lane] + ' | alezyn.gg'; modos();
     const volta = el('a', 'volta', en ? 'All champions' : 'Todos os campeões'); volta.href = endereco(modo) || '#';
     const topo = el('section', 'heroi'); topo.style.backgroundImage = `linear-gradient(90deg,rgb(26 20 37/.95) 0,rgb(26 20 37/.72) 45%,rgb(26 20 37/.15)),url("${DD}img/champion/splash/${nomes.ids[d.campeao]}_0.jpg")`;
-    topo.append(rosto(d.campeao, 96), el('div', '', el('h1', '', T.rune(nome)), el('p', '', el('b', cor(d.chance).trim(), pct(d.chance)), ' ' + T.vence + (modo === 'aram' ? '' : ', ' + T.lanes[d.lane]) + ', ' + num(d.n) + (d.n === 1 ? T.jogo : T.jogos))));
+    topo.append(rosto(d.campeao, 96), el('div', '', el('h1', '', T.rune(nome)), el('p', '', (modo === 'aram' ? '' : T.lanes[d.lane] + '. ') + (modo === 'aram' ? T.eloa : T.elo))));
+    // escolha e banimento so aparecem depois que o servidor contou partidas bastantes
+    const faixa = el('dl', 'faixa', ...[['vence', pct(d.chance), cor(d.chance)], ['lugar', modo === 'rift' && d.posicao && T.de(d.posicao)], ['escolha', typeof d.escolha === 'number' && pct(d.escolha)],
+      ['ban', typeof d.banimento === 'number' && pct(d.banimento)], ['jogos', num(d.n)]].filter(x => x[1]).map(([k, v, c]) => el('div', '', el('dt', '', T.num[k]), el('dd', (c || '').trim(), v))));
     const barra = el('div', 'controles');
     if (modo === 'rift') {
       const g = el('div', 'grupo'), rotas = d.lanes.map(x => x[0]); if (!rotas.includes(d.lane)) rotas.push(d.lane);
@@ -181,7 +186,7 @@
       s.onchange = () => { location.hash = endereco('rift', d.campeao, d.lane, +s.value); };
       barra.append(g, s);
     }
-    const tudo = [volta, topo, barra];
+    const tudo = [volta, topo, faixa, barra];
     if (rival && d.confronto) {
       const c = d.confronto, j = c.chance >= .535 ? [T.favor, ' bom'] : c.chance < .465 ? [T['difícil'], ' ruim'] : [T.igual, ''];
       tudo.push(el('section', 'ficha duelo2', rosto(d.campeao, 64), el('p', 'numero' + j[1], el('b', '', pct(c.chance, 0)), el('span', '', j[0]), el('small', '', c.n ? num(c.n) + T.entreeles : T.nenhumentre)), rosto(rival, 64)));
