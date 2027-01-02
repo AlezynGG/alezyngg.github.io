@@ -19,8 +19,8 @@
     gerada: 'Key ready. Copy it and send it only to that person.', gerada_conta: 'Key ready. It is already on the profile of ', nova_adm: 'Your new ADM key is ready and is on your profile. The previous one stopped working.', parou: 'Key canceled.', voltou: 'Key enabled again.',
     regerar: 'Generate again', link: 'Copy download link', baixado: 'Downloaded ', vez: ' time', vezes: ' times', cancelar: 'Cancel', liberar: 'Enable again', certeza: 'Tap again to confirm', antiga: 'Older key', sem_dono: 'Not linked to an account', conta_de: 'Account: ', usada: 'Used on ', sem_uso: 'Never used', lugar: ' place in 24 h', lugares: ' places in 24 h', st_ok: 'Active', st_cancelada: 'Canceled', st_vencida: 'Expired', gerar_adm: 'Generate my ADM key', nenhuma: 'No keys yet.', saiu: 'You are logged out.',
     mon: { coletando: ['Reading matches now', 'last match '], conferindo: ['Checking players', 'no new match right now, last one '], em_dia: ['Up to date', 'it starts again within 10 minutes, last match '], pausa: ['Paused', 'reading was paused on the server'], chave: ['Waiting for the Riot key', 'without it nothing is read'], recusada: ['Riot refused the key', 'a new key has to be set on the server'], erro: ['It hit an error', 'it tries again within 1 minute, last match '], parada: ['Stopped', 'no sign of life since '], fora: ['No answer from the server', 'trying again'] },
-    monl: { backup: 'Backup', limpeza: 'Cleanup', pacote: 'Rune file for the app', itens: 'Item order', app: 'App', contas: 'Site accounts', servidor: 'Server' },
-    agora: 'Updated just now', ha: s => 'Updated ' + s + ' ago', atras: s => s + ' ago', hoje: 'today at ', ontem: 'yesterday at ', em: ' at ', nunca2: 'not yet', nogh: ' on the server and on GitHub', sovm: ' on the server. The copy to GitHub failed', copias: ' copies kept', faz: 'made ', apagou: ' leftover records removed', part: ' matches', mont: ' builds, ', pront: ' champions ready', vers: 'version ', usa: ' people used it in 24 h', usa1: ' person used it in 24 h', disco: 'disk ', mem: 'memory ', usado: '% used', lig: 'on for ', d: ' days', h: ' h',
+    monl: { backup: 'Backup', limpeza: 'Cleanup', pacote: 'Rune file for the app', itens: 'Item order', aram: 'ARAM', app: 'App', contas: 'Site accounts', servidor: 'Server' },
+    arampr: ' champions with 100 games', agora: 'Updated just now', ha: s => 'Updated ' + s + ' ago', atras: s => s + ' ago', hoje: 'today at ', ontem: 'yesterday at ', em: ' at ', nunca2: 'not yet', nogh: ' on the server and on GitHub', sovm: ' on the server. The copy to GitHub failed', copias: ' copies kept', faz: 'made ', apagou: ' leftover records removed', part: ' matches', mont: ' builds, ', pront: ' champions ready', vers: 'version ', usa: ' people used it in 24 h', usa1: ' person used it in 24 h', disco: 'disk ', mem: 'memory ', usado: '% used', lig: 'on for ', d: ' days', h: ' h',
   } : {
     fora: 'O servidor não respondeu. Tente de novo daqui a pouco.', muitas_tentativas: 'Tentativas demais. Espere 15 minutos e tente de novo.',
     em_uso: 'Esse login ou e-mail já está em uso. Tente outro.', nome: 'Escreva seu primeiro nome.', email: 'Confira o e-mail.',
@@ -37,8 +37,8 @@
     gerada: 'Chave pronta. Copie e mande só para essa pessoa.', gerada_conta: 'Chave pronta. Ela já está no perfil de ', nova_adm: 'Sua nova chave de ADM está pronta e já está no seu perfil. A anterior parou de valer.', parou: 'Chave cancelada.', voltou: 'Chave liberada de novo.',
     regerar: 'Gerar de novo', link: 'Copiar link para baixar', baixado: 'Baixado ', vez: ' vez', vezes: ' vezes', cancelar: 'Cancelar', liberar: 'Liberar de novo', certeza: 'Toque de novo para confirmar', antiga: 'Chave antiga', sem_dono: 'Sem conta ligada', conta_de: 'Conta: ', usada: 'Usada em ', sem_uso: 'Nunca usada', lugar: ' lugar em 24 h', lugares: ' lugares em 24 h', st_ok: 'Ativa', st_cancelada: 'Cancelada', st_vencida: 'Vencida', gerar_adm: 'Gerar minha chave de ADM', nenhuma: 'Nenhuma chave ainda.', saiu: 'Você saiu da conta.',
     mon: { coletando: ['Lendo partidas agora', 'última partida '], conferindo: ['Conferindo jogadores', 'sem partida nova neste momento, a última foi '], em_dia: ['Leitura em dia', 'recomeça em até 10 minutos, última partida '], pausa: ['Em pausa', 'a leitura foi pausada no servidor'], chave: ['Esperando a chave da Riot', 'sem ela nada é lido'], recusada: ['A Riot recusou a chave', 'é preciso trocar a chave no servidor'], erro: ['Tropeçou em um erro', 'tenta de novo em 1 minuto, última partida '], parada: ['Parada', 'sem sinal de vida desde '], fora: ['O servidor não respondeu', 'tentando de novo'] },
-    monl: { backup: 'Backup', limpeza: 'Limpeza', pacote: 'Arquivo de runas do app', itens: 'Ordem dos itens', app: 'Aplicativo', contas: 'Contas no site', servidor: 'Servidor' },
-    agora: 'Atualizado agora', ha: s => 'Atualizado há ' + s, atras: s => 'há ' + s, hoje: 'hoje às ', ontem: 'ontem às ', em: ' às ', nunca2: 'ainda não', nogh: ' na VM e no GitHub', sovm: ' na VM. A cópia para o GitHub falhou', copias: ' cópias guardadas', faz: 'feito ', apagou: ' registros de sobra apagados', part: ' partidas', mont: ' montagens, ', pront: ' campeões prontos', vers: 'versão ', usa: ' pessoas usaram em 24 h', usa1: ' pessoa usou em 24 h', disco: 'disco ', mem: 'memória ', usado: '% em uso', lig: 'ligado há ', d: ' dias', h: ' h',
+    monl: { backup: 'Backup', limpeza: 'Limpeza', pacote: 'Arquivo de runas do app', itens: 'Ordem dos itens', aram: 'ARAM', app: 'Aplicativo', contas: 'Contas no site', servidor: 'Servidor' },
+    arampr: ' campeões com 100 jogos', agora: 'Atualizado agora', ha: s => 'Atualizado há ' + s, atras: s => 'há ' + s, hoje: 'hoje às ', ontem: 'ontem às ', em: ' às ', nunca2: 'ainda não', nogh: ' na VM e no GitHub', sovm: ' na VM. A cópia para o GitHub falhou', copias: ' cópias guardadas', faz: 'feito ', apagou: ' registros de sobra apagados', part: ' partidas', mont: ' montagens, ', pront: ' campeões prontos', vers: 'versão ', usa: ' pessoas usaram em 24 h', usa1: ' pessoa usou em 24 h', disco: 'disco ', mem: 'memória ', usado: '% em uso', lig: 'ligado há ', d: ' dias', h: ' h',
   };
   const $ = s => document.querySelector(s);
   let eu = null, convite = '';
@@ -75,7 +75,7 @@
     p.nome.value = d.nome;
     for (const k of ['discord', 'riot', 'campeao', 'sobre', 'rota']) p.elements[k].value = d.perfil[k];
     $('#f-email').email.value = d.email;
-    $('#adm').hidden = !d.admin;
+    $('#adm').hidden = $('#porta-runas').hidden = !d.admin;
     $('#com-chave').hidden = !d.chave; $('#f-chave').hidden = !!d.chave;
     $('#baixar').hidden = !(d.chave && d.chave.link && d.chave.situacao === 'ok');
     if (d.chave) {
@@ -216,6 +216,7 @@
       ['backup', data(b.vm) + (b.vm ? (b.erro || velho(b.github, 26) ? T.sovm : T.nogh) : ''), b.vm ? [mb(b.bytes), num(b.partidas) + T.part, b.copias + T.copias] : [], b.erro || velho(b.vm, 26) || velho(b.github, 26)],
       ['limpeza', data(d.limpeza.quando), d.limpeza.quando ? [num(d.limpeza.saiu) + T.apagou] : [], velho(d.limpeza.quando, 30)],
       ['pacote', d.pacote.quando ? T.faz + data(d.pacote.quando) : T.nunca2, d.pacote.quando ? [num(d.pacote.partidas) + T.part, mb(d.pacote.bytes), 'patch ' + d.patch] : [], velho(d.pacote.quando, 30)],
+      ...(d.aram && d.aram.partidas ? [['aram', num(d.aram.partidas) + T.part, [num(d.aram.prontos) + T.arampr], false]] : []),
       ['itens', num(d.montagens) + T.mont + num(d.prontos) + T.pront, [], false],
       ['app', d.versao ? T.vers + d.versao : T.nunca2, [num(d.usando) + (d.usando === 1 ? T.usa1 : T.usa)], !d.versao],
       ['contas', num(d.contas), [], false],
